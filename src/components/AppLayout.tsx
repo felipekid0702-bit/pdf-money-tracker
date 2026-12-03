@@ -10,6 +10,7 @@ import {
   CalendarDays,
   Presentation,
   Send,
+  FileSearch,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ import { useCompany } from "@/lib/company-context";
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/contas-a-receber", label: "Contas a Receber", icon: ArrowDownCircle },
+  { to: "/titulos-em-revisao", label: "Títulos em revisão", icon: FileSearch },
   { to: "/acoes-de-cobranca", label: "Ações de Cobrança", icon: Send },
   { to: "/contas-a-pagar", label: "Contas a Pagar", icon: ArrowUpCircle },
   { to: "/calendario", label: "Calendário", icon: CalendarDays },
@@ -53,7 +55,7 @@ export function AppLayout({
           to={to}
           onClick={() => setOpen(false)}
           activeOptions={{ exact: to === "/" }}
-          className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[status=active]:bg-sidebar-accent data-[status=active]:text-sidebar-accent-foreground data-[status=active]:font-medium"
+          className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[status=active]:bg-sidebar-accent data-[status=active]:text-sidebar-accent-foreground"
         >
           <Icon className="size-4 shrink-0" />
           {label}
