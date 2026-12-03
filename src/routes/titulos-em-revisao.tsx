@@ -57,6 +57,17 @@ function ReviewTitlesPage() {
 
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Carregando títulos…</p>
+        ) : isError && error instanceof Error && error.message.includes("Entre na área de cobrança") ? (
+          <div role="alert" className="space-y-2 rounded-lg border border-warning/40 bg-warning/10 p-4 text-sm">
+            <p className="font-medium">Entre para listar os títulos em revisão</p>
+            <p className="text-muted-foreground">
+              Esta lista contém dados financeiros protegidos. Abra o acesso de cobrança no cabeçalho e
+              entre para consultar os títulos da empresa selecionada.
+            </p>
+            <a href="#billing-access" className="inline-flex font-medium text-primary underline underline-offset-4">
+              Ir para o acesso de cobrança
+            </a>
+          </div>
         ) : isError ? (
           <p role="alert" className="text-sm text-destructive">
             Não foi possível carregar os títulos: {error instanceof Error ? error.message : "erro inesperado"}.
