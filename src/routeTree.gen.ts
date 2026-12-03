@@ -18,6 +18,7 @@ import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as ContasAPagarRouteImport } from './routes/contas-a-pagar'
 import { Route as ContasAReceberRouteImport } from './routes/contas-a-receber'
 import { Route as ImportacaoRouteImport } from './routes/importacao'
+import { Route as TitulosEmRevisaoRouteImport } from './routes/titulos-em-revisao'
 import { Route as ApiBillingRouteImport } from './routes/api.billing'
 import { Route as ApiZohoCallbackRouteImport } from './routes/api.zoho.callback'
 
@@ -66,6 +67,11 @@ const ImportacaoRoute = ImportacaoRouteImport.update({
   path: '/importacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TitulosEmRevisaoRoute = TitulosEmRevisaoRouteImport.update({
+  id: '/titulos-em-revisao',
+  path: '/titulos-em-revisao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiBillingRoute = ApiBillingRouteImport.update({
   id: '/api/billing',
   path: '/api/billing',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/contas-a-pagar': typeof ContasAPagarRoute
   '/contas-a-receber': typeof ContasAReceberRoute
   '/importacao': typeof ImportacaoRoute
+  '/titulos-em-revisao': typeof TitulosEmRevisaoRoute
   '/api/billing': typeof ApiBillingRoute
   '/api/zoho/callback': typeof ApiZohoCallbackRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/contas-a-pagar': typeof ContasAPagarRoute
   '/contas-a-receber': typeof ContasAReceberRoute
   '/importacao': typeof ImportacaoRoute
+  '/titulos-em-revisao': typeof TitulosEmRevisaoRoute
   '/api/billing': typeof ApiBillingRoute
   '/api/zoho/callback': typeof ApiZohoCallbackRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/contas-a-pagar': typeof ContasAPagarRoute
   '/contas-a-receber': typeof ContasAReceberRoute
   '/importacao': typeof ImportacaoRoute
+  '/titulos-em-revisao': typeof TitulosEmRevisaoRoute
   '/api/billing': typeof ApiBillingRoute
   '/api/zoho/callback': typeof ApiZohoCallbackRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/contas-a-pagar'
     | '/contas-a-receber'
     | '/importacao'
+    | '/titulos-em-revisao'
     | '/api/billing'
     | '/api/zoho/callback'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/contas-a-pagar'
     | '/contas-a-receber'
     | '/importacao'
+    | '/titulos-em-revisao'
     | '/api/billing'
     | '/api/zoho/callback'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/contas-a-pagar'
     | '/contas-a-receber'
     | '/importacao'
+    | '/titulos-em-revisao'
     | '/api/billing'
     | '/api/zoho/callback'
   fileRoutesById: FileRoutesById
@@ -169,6 +181,7 @@ export interface RootRouteChildren {
   ContasAPagarRoute: typeof ContasAPagarRoute
   ContasAReceberRoute: typeof ContasAReceberRoute
   ImportacaoRoute: typeof ImportacaoRoute
+  TitulosEmRevisaoRoute: typeof TitulosEmRevisaoRoute
   ApiBillingRoute: typeof ApiBillingRoute
   ApiZohoCallbackRoute: typeof ApiZohoCallbackRoute
 }
@@ -238,6 +251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImportacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/titulos-em-revisao': {
+      id: '/titulos-em-revisao'
+      path: '/titulos-em-revisao'
+      fullPath: '/titulos-em-revisao'
+      preLoaderRoute: typeof TitulosEmRevisaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/billing': {
       id: '/api/billing'
       path: '/api/billing'
@@ -265,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContasAPagarRoute: ContasAPagarRoute,
   ContasAReceberRoute: ContasAReceberRoute,
   ImportacaoRoute: ImportacaoRoute,
+  TitulosEmRevisaoRoute: TitulosEmRevisaoRoute,
   ApiBillingRoute: ApiBillingRoute,
   ApiZohoCallbackRoute: ApiZohoCallbackRoute,
 }

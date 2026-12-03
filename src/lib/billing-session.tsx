@@ -111,7 +111,10 @@ export function BillingAccessControl() {
       onToggle={(event) => setOpen(event.currentTarget.open)}
       className="relative shrink-0"
     >
-      <summary className="cursor-pointer list-none rounded-md border border-input px-3 py-2 text-xs font-medium hover:bg-muted">
+      <summary
+        id="billing-access"
+        className="cursor-pointer list-none rounded-md border border-input px-3 py-2 text-xs font-medium hover:bg-muted"
+      >
         {authenticated ? "Cobrança autorizada" : "Acesso de cobrança"}
       </summary>
       <div className="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-border bg-card p-4 shadow-lg">
